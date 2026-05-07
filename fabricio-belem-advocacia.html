@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fabrício Belém | Advocacia</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--black:#050505;
+--dark:#0d0d0d;
+--white:#f5f0e8;
+--gray:#9a9a9a;
+--red:#c0392b;
+--red-light:#e74c3c;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:var(--black);
+color:var(--white);
+font-family:'Montserrat',sans-serif;
+overflow-x:hidden;
+}
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:28px 70px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,.82);
+backdrop-filter:blur(12px);
+z-index:1000;
+}
+
+.logo{
+font-size:2rem;
+font-weight:600;
+letter-spacing:-1px;
+}
+
+.logo span{
+color:var(--red);
+}
+
+nav ul{
+display:flex;
+gap:45px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:var(--gray);
+font-size:.78rem;
+letter-spacing:4px;
+text-transform:uppercase;
+transition:.3s;
+}
+
+nav a:hover{
+color:var(--white);
+}
+
+.hero{
+min-height:100vh;
+display:grid;
+grid-template-columns:1.2fr 1fr;
+align-items:center;
+}
+
+.hero-image{
+height:100vh;
+overflow:hidden;
+position:relative;
+}
+
+.hero-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+object-position:left center;
+filter:brightness(.55);
+}
+
+.hero-content{
+padding:120px 90px;
+}
+
+.hero-sub{
+color:var(--red-light);
+letter-spacing:5px;
+font-size:.72rem;
+text-transform:uppercase;
+margin-bottom:20px;
+display:block;
+}
+
+.hero-title{
+font-size:clamp(3rem,7vw,6rem);
+font-weight:300;
+line-height:1;
+margin-bottom:30px;
+}
+
+.hero-title em{
+font-style:italic;
+color:var(--red-light);
+}
+
+.hero-text{
+color:var(--gray);
+line-height:2;
+font-size:1.05rem;
+max-width:650px;
+margin-bottom:45px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:18px 34px;
+border-radius:60px;
+text-decoration:none;
+font-size:.78rem;
+letter-spacing:3px;
+text-transform:uppercase;
+transition:.3s;
+font-weight:600;
+}
+
+.btn-primary{
+background:linear-gradient(135deg,var(--red),var(--red-light));
+color:white;
+box-shadow:0 10px 35px rgba(192,57,43,.35);
+}
+
+.btn-primary:hover{
+transform:translateY(-4px);
+}
+
+.btn-outline{
+border:1px solid rgba(255,255,255,.15);
+color:white;
+}
+
+.btn-outline:hover{
+background:white;
+color:black;
+}
+
+section{
+padding:120px 80px;
+}
+
+.section-title{
+font-size:3.5rem;
+font-weight:300;
+margin-bottom:25px;
+}
+
+.section-title em{
+font-style:italic;
+color:var(--red-light);
+}
+
+.about{
+background:var(--dark);
+text-align:center;
+}
+
+.about p{
+max-width:900px;
+margin:auto;
+color:var(--gray);
+line-height:2;
+font-size:1.05rem;
+}
+
+.areas{
+background:#080808;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;
+margin-top:60px;
+}
+
+.card{
+background:#111;
+padding:50px;
+border:1px solid rgba(255,255,255,.05);
+transition:.35s;
+border-radius:12px;
+}
+
+.card:hover{
+transform:translateY(-8px);
+border-color:rgba(231,76,60,.3);
+}
+
+.card h3{
+font-size:1.7rem;
+font-weight:400;
+margin-bottom:25px;
+}
+
+.card p{
+color:var(--gray);
+line-height:1.9;
+}
+
+.contact{
+background:linear-gradient(to bottom,#0b0b0b,#050505);
+text-align:center;
+}
+
+.contact p{
+max-width:750px;
+margin:0 auto 40px;
+color:var(--gray);
+line-height:2;
+}
+
+footer{
+padding:40px;
+text-align:center;
+border-top:1px solid rgba(255,255,255,.06);
+color:#777;
+font-size:.85rem;
+}
+
+.whatsapp-float{
+position:fixed;
+bottom:28px;
+right:28px;
+background:linear-gradient(135deg,var(--red),var(--red-light));
+color:white;
+padding:17px 28px;
+border-radius:70px;
+text-decoration:none;
+font-size:.82rem;
+font-weight:600;
+letter-spacing:2px;
+z-index:9999;
+box-shadow:0 12px 35px rgba(192,57,43,.35);
+transition:.3s;
+}
+
+.whatsapp-float:hover{
+transform:translateY(-5px) scale(1.03);
+}
+
+@media(max-width:980px){
+
+.hero{
+grid-template-columns:1fr;
+}
+
+.hero-image{
+height:55vh;
+}
+
+.hero-content{
+padding:80px 30px;
+}
+
+nav{
+padding:22px 25px;
+}
+
+nav ul{
+display:none;
+}
+
+section{
+padding:90px 30px;
+}
+
+.section-title{
+font-size:2.5rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+Fabrício <span>Belém</span>
+</div>
+
+<ul>
+<li><a href="#sobre">Sobre</a></li>
+<li><a href="#atuacao">Atuação</a></li>
+<li><a href="#contato">Contato</a></li>
+</ul>
+
+</nav>
+
+<section class="hero">
+
+<div class="hero-image">
+<img src="imagem.jpg" alt="Fabrício Belém Advocacia">
+</div>
+
+<div class="hero-content">
+
+<span class="hero-sub">
+Advocacia • Estratégia • Excelência
+</span>
+
+<h1 class="hero-title">
+Defesa com <em>propósito</em>
+</h1>
+
+<p class="hero-text">
+Fabrício Belém atua com dedicação e estratégia nas áreas de Direito Criminal e Direito de Família.
+
+<br><br>
+
+Cada caso é tratado com máxima seriedade, sigilo e atenção personalizada.
+
+<br><br>
+
+Atendimento humanizado, técnico e focado nos melhores resultados para o cliente.
+</p>
+
+<div class="hero-buttons">
+
+<a href="https://wa.me/5562992644323?text=Olá,%20vim%20pelo%20site"
+target="_blank"
+class="btn btn-primary">
+WhatsApp
+</a>
+
+<a href="#atuacao" class="btn btn-outline">
+Áreas de atuação
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="about" id="sobre">
+
+<h2 class="section-title">
+Advocacia com <em>seriedade</em>
+</h2>
+
+<p>
+Atuação jurídica estratégica, personalizada e comprometida com resultados. 
+Cada cliente recebe acompanhamento próximo, transparente e técnico, sempre com foco na melhor solução jurídica possível.
+</p>
+
+</section>
+
+<section class="areas" id="atuacao">
+
+<h2 class="section-title">
+Áreas de <em>Atuação</em>
+</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Direito Criminal</h3>
+
+<p>
+Defesa em processos criminais, audiência de custódia, liberdade provisória, habeas corpus, Tribunal do Júri e crimes de trânsito.
+</p>
+</div>
+
+<div class="card">
+<h3>Direito de Família</h3>
+
+<p>
+Divórcio, guarda, pensão alimentícia, união estável, inventário e soluções jurídicas familiares.
+</p>
+</div>
+
+<div class="card">
+<h3>Atendimento Estratégico</h3>
+
+<p>
+Atendimento humanizado, sigiloso e técnico, com atuação focada na proteção dos direitos e interesses do cliente.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="contact" id="contato">
+
+<h2 class="section-title">
+Entre em <em>Contato</em>
+</h2>
+
+<p>
+Clique abaixo para atendimento imediato via WhatsApp.
+</p>
+
+<a href="https://wa.me/5562992644323?text=Olá,%20vim%20pelo%20site"
+target="_blank"
+class="btn btn-primary">
+Falar no WhatsApp
+</a>
+
+</section>
+
+<footer>
+© 2026 Fabrício Belém Advocacia — OAB/GO 49.790
+</footer>
+
+<a href="https://wa.me/5562992644323?text=Olá,%20vim%20pelo%20site"
+target="_blank"
+class="whatsapp-float">
+💬 WhatsApp
+</a>
+
+</body>
+</html>
